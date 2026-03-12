@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pressure Alert</title>
+</head>
+
+<body>
+
+<h1>Pressure Monitoring Alert</h1>
+
+{% if alert_message %}
+<h2 style="color:red">{{ alert_message }}</h2>
+{% else %}
+<h2 style="color:green">Pressure levels are normal.</h2>
+{% endif %}
+
+</body>
+</html>

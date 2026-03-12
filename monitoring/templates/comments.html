@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Comments</title>
+</head>
+
+<body>
+
+<h1>Patient Comments</h1>
+
+<table border="1">
+
+<tr>
+<th>Patient</th>
+<th>Pressure</th>
+<th>Comment</th>
+<th>Clinician Reply</th>
+</tr>
+
+{% for comment in comments %}
+<tr>
+<td>{{ comment.patient_name }}</td>
+<td>{{ comment.pressure_value }}</td>
+<td>{{ comment.comment }}</td>
+<td>{{ comment.clinician_reply }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

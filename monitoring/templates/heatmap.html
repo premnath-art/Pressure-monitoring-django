@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seat Pressure Heat Map</title>
+
+<style>
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 80px);
+    gap: 5px;
+}
+
+.cell {
+    width: 80px;
+    height: 80px;
+    text-align: center;
+    line-height: 80px;
+    color: white;
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Seat Pressure Heat Map</h1>
+
+<div class="grid" id="heatmap"></div>
+
+<script>
+
+var pressureData = [
+    20, 30, 50, 60, 40,
+    25, 80, 90, 70, 30,
+    20, 60, 85, 65, 40,
+    15, 30, 45, 55, 35,
+    10, 20, 30, 25, 15
+];
+
+var heatmap = document.getElementById("heatmap");
+
+pressureData.forEach(function(value){
+
+    var cell = document.createElement("div");
+    cell.className = "cell";
+
+    if(value > 80){
+        cell.style.backgroundColor = "red";
+    }
+    else if(value > 50){
+        cell.style.backgroundColor = "orange";
+    }
+    else{
+        cell.style.backgroundColor = "green";
+    }
+
+    cell.innerHTML = value;
+    heatmap.appendChild(cell);
+
+});
+
+</script>
+
+</body>
+</html>

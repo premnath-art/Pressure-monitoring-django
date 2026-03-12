@@ -1,0 +1,22 @@
+<h1>Pressure Trend Graph</h1>
+
+<canvas id="pressureChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('pressureChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ labels|safe }},
+        datasets: [{
+            label: 'Pressure Values',
+            data: {{ data|safe }},
+            borderColor: 'blue',
+            fill: false
+        }]
+    }
+});
+</script>
